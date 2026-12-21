@@ -1,24 +1,87 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>Stranded Vessel</title>
-    <style>
-      body {
-        background-color: lightskyblue;
-      }
-    </style>
-  </head>
-  <body>
-    <h1>sup</h1>
-    <p>yo</p>
-    <p>yeah</p>
-    <p>yuh <a href="https://neocities.org" >yee</a></p>
-    <img src="/neocities.png" alt="The Neocities cat">
-    <h2>Things I Like</h2>
-    <ul>
-      <li>Making websites</li>
-      <li>Cats</li>
-      <li>Naps in sunbeams</li>
-    </ul>
-  </body>
+
+<head>
+  <title>Stranded Vessel</title>
+  <meta name="description" content="Page Description." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- TODO: Favicons -->
+
+  <script src="swatchTime.js"></script>
+
+  <link rel="stylesheet" type="text/css" href="https://momg.neocities.org/frames.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <div class="layout">
+    <main class="main">
+
+      <div class="nav-bar">
+        <img src="square/100_spinning-moon.gif" alt="" aria-hidden="true" />
+        <p>
+          <a href=""><img src="nav-button/comms.png" alt="" /></a>
+          <a href=""><img src="nav-button/recreations.png" alt="" /></a>
+          <a href=""><img src="nav-button/mission.png" alt="" /></a>
+          <a href=""><img src="nav-button/authenticate.png" alt="" /></a>
+        </p>
+      </div>
+
+      <div class="long"></div>
+    </main>
+
+    <aside class="right-bar">
+      <div class="swatch-clock">
+        <p></p>
+        <p></p>
+        <p id="swatch-day">Day of ???</p>
+        <p id="swatch-beat">@000.00</p>
+        </p>
+        <script>
+          var swatchDay = document.getElementById('swatch-day');
+          var swatchBeat = document.getElementById('swatch-beat');
+          function updateSwatchClock() {
+            swatchDay.textContent = getSwatchDayOfWeek();
+            // swatchBeat.innerHTML = '@' + getSwatchTime();
+            swatchBeat.innerHTML = `<a href="https://wiki.melonland.net/swatch_time" target="_blank">@${getSwatchTime()}</a>`;
+          }
+          setInterval(updateSwatchClock, 864);
+        </script>
+      </div>
+      <h2 class="stranded-vessel">Stranded<br />Vessel</h2>
+      <div class="grid-stamps">
+        <!-- TODO: If we have a music section, link this to that instead -->
+        <a class="url-stamp" href="https://ja.wikipedia.org/wiki/%E9%87%8D%E9%9F%B3%E3%83%86%E3%83%88"
+          target="_blank"><img src="stamp/kasane_teto.png" alt="" aria-hidden="true"></a>
+        <a class="url-stamp" href="https://en.wikipedia.org/wiki/Rickrolling" target="_blank"><img
+            src="stamp/rickroll.gif" style="transform: rotate(180deg)" alt="" aria-hidden="true"></a>
+        <a class="url-stamp" href="https://ja.wikipedia.org/wiki/%E3%83%89%E3%83%A9%E3%81%88%E3%82%82%E3%82%93"
+          target="_blank"><img src="stamp/doraemon.gif" alt="" aria-hidden="true"></a>
+        <a class="url-stamp" href="https://en.wikipedia.org/wiki/Dory_(Finding_Nemo)" target="_blank"><img
+            src="stamp/dory.png" alt="" aria-hidden="true"></a>
+      </div>
+      <ul>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+      </ul>
+      <div class="column-center">
+        <a class="url-stamp" href="https://neocities.org/" target="_blank"><img src="88x31/neocities.gif" alt=""
+            aria-hidden="true"></a>
+        <a class="url-stamp" href="https://archive.org/" target="_blank"><img src="88x31/internet_archive.png" alt=""
+            aria-hidden="true"></a>
+        <a class="url-stamp" href="https://momg.neocities.org/" target="_blank"><img src="88x31/momg-badge.gif" alt=""
+            aria-hidden="true"></a>
+      </div>
+      <!-- <div class="long"></div> -->
+      <div class="column-center">
+        <img src="misc/floating-astronaut.gif" alt="" aria-hidden="true">
+      </div>
+    </aside>
+  </div>
+
+</body>
+
 </html>
