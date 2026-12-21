@@ -6,6 +6,23 @@
   font-display: swap;
 }
 
+:root {
+  --black50: #00000050;
+  --nav-bar-alt-color: #6040B1;
+  --nav-bar-height: 120px;
+  --right-bar-width: 180px;
+  --right-bar-background-color: none;
+  --right-bar-background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgb(25, 0, 34) 55%, rgb(34, 0, 46) 100%);
+  --right-bar-text-color: beige;
+  --right-bar-text-shadow: rgba(102, 47, 255, 0.8) 3px 3px;
+  --right-bar-alt-color: #FF731F;
+  --right-bar-accent-color: #FFDE29;
+  /* --right-bar-accent-filter: drop-shadow(6px 6px 8px #496effa1); */
+  --right-bar-link-color: yellow;
+  --right-bar-link-hover-color: white;
+  --right-bar-shadow-color: none;
+}
+
 *,
 *::before,
 *::after {
@@ -16,14 +33,14 @@ html {
   height: 100%;
   margin: 0;
   padding: 0;
-  scrollbar-color: #6040B1 black;
+  scrollbar-color: var(--nav-bar-alt-color) transparent;
 }
 
 body {
   height: 100%;
   padding: 0;
   margin: 0;
-  background-image: url('../bg/space.webp');
+  background-image: url('../bg/blinking-space.webp');
   color: white;
   font-family: monospace;
 }
@@ -33,7 +50,7 @@ body {
   margin: 0;
   gap: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 180px;
+  grid-template-columns: minmax(0, 1fr) var(--right-bar-width);
   grid-template-rows: minmax(0, 1fr);
   height: 100vh;
   height: 100dvh;
@@ -41,21 +58,31 @@ body {
 }
 
 .right-bar {
+  all: unset;
+  word-break: initial;
+  font-family: monospace;
+  font-size: 13px;
+  background-color: var(--right-bar-background-color);
+  background-image: var(--right-bar-background-image);
+  background-blend-mode: multiply;
+  color: var(--right-bar-text-color);
+  text-shadow: var(--right-bar-text-shadow);
+  width: var(--right-bar-width);
+  height: 100%;
   padding: 0;
   margin: 0;
   top: 0;
-  height: 100%;
-  width: 180px;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #FF731F black;
+  scrollbar-color: var(--right-bar-alt-color) transparent;
 }
 
 .stranded-vessel {
   font-family: Honk, monospace;
   font-size: 30px;
+  text-shadow: none;
   text-align: center;
   transform: rotate(15deg);
   user-select: none;
@@ -85,15 +112,17 @@ body {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: auto;
-  scrollbar-color: #6040B1 black;
+  scrollbar-color: var(--nav-bar-alt-color) transparent;
 }
 
 .nav-bar {
-  background-color: #ff000050;
+  border: 8px solid transparent;
+  border-image: url("../square/81_nav-border.png") 20% round;
+  background-color: var(--black50);
   flex-grow: 1;
   display: grid;
   grid-template-columns: 100px minmax(0, 1fr);
-  grid-template-rows: 120px;
+  grid-template-rows: var(--nav-bar-height);
   justify-content: flex-start;
 }
 
@@ -130,8 +159,7 @@ body {
 }
 
 .swatch-clock {
-  background-color: #00000050;
-  color: #FF731F;
+  color: var(--right-bar-alt-color);
   font-family: monospace;
   display: flex;
   flex-direction: column;
@@ -144,7 +172,7 @@ body {
 }
 
 .swatch-clock a {
-  color: #FF731F;
+  color: var(--right-bar-alt-color);
   font-family: monospace;
 }
 
@@ -155,7 +183,8 @@ body {
 @media (max-width: 700px) {
 
   .nav-bar {
-    height: 120px;
+    border: none;
+    height: var(--nav-bar-height);
     width: 100%;
     flex-grow: 1;
     display: flex;
