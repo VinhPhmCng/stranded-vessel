@@ -91,7 +91,7 @@ function getSwatchDayOfWeek(date = new Date()) {
     const days = [
         "Hope",
         "Dread",
-        "Rage",
+        "Wrath",
         "Serenity",
         "Growth",
         "Creativity",
@@ -110,4 +110,36 @@ function getSwatchDayOfWeek(date = new Date()) {
         }
     }
     return day;
+}
+
+function getSwatchDay(date = new Date()) {
+    const utcTime = date.getTime();
+    const swissTime = new Date(utcTime + 3600000); // UTC+1
+    const days = (Math.floor(swissTime / 8.64e7));
+    console.log(days);
+    return _toZeckendorfRepresentation(days);
+}
+
+function _nearestSmallerEqualFib(n) {
+    if (n == 0 || n == 1) return n;
+    let f1 = 0;
+    let f2 = 1;
+    let f3 = 1;
+    while (f3 <= n) {
+        f1 = f2;
+        f2 = f3;
+        f3 = f1 + f2;
+    }
+    return f2;
+}
+
+function _toZeckendorfRepresentation(n) {
+    let result = '';
+    while (n > 0) {
+        let f = _nearestSmallerEqualFib(n);
+        result += f.toString(36);
+        n -= f;
+        if (n > 0) result += '-'
+    }
+    return result;
 }
