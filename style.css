@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Honk";
-  src: url("../font/Honk/Honk-Regular-VariableFont_MORF,SHLN-subset.woff2") format("woff2");
+  src: url("font/Honk/Honk-Regular-VariableFont_MORF,SHLN-subset.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -42,7 +42,7 @@ body {
   height: 100%;
   padding: 0;
   margin: 0;
-  background-image: url('../bg/blinking-space.webp');
+  background-image: url('bg/blinking-space.webp');
   color: white;
   font-family: monospace;
 }
@@ -119,7 +119,7 @@ body {
 
 .nav-bar {
   border: 8px solid transparent;
-  border-image: url("../square/81_nav-border.png") 20% round;
+  border-image: url("square/81_nav-border.png") 20% round;
   background-color: var(--black50);
   flex-grow: 1;
   display: grid;
