@@ -22,22 +22,46 @@
       <div class="nav-bar">
         <img src="square/100_spinning-moon.gif" alt="" aria-hidden="true" />
         <p>
-          <a href=""><img src="nav-button/comms.png" alt="" /></a>
-          <a href=""><img src="nav-button/recreations.png" alt="" /></a>
-          <a href=""><img src="nav-button/mission.png" alt="" /></a>
-          <a href=""><img src="nav-button/authenticate.png" alt="" /></a>
+          <a href="#comms"><img src="nav-button/comms.png" alt="Comms" /></a>
+          <a href="#recreations"><img src="nav-button/recreations.png" alt="Recreations" /></a>
+          <a href="#mission"><img src="nav-button/mission.png" alt="Mission" /></a>
+          <a href="#authenticate"><img src="nav-button/authenticate.png" alt="Authenticate" /></a>
         </p>
       </div>
 
-      <div>
-        Stranded Vessel: Comms
+      <section class="page" id="page-comms">
+        <h1>Comms</h1>
         <p id="swatch-day"></p>
         <script>
           var swatchDay = document.getElementById("swatch-day");
           swatchDay.textContent = getSwatchDay();
         </script>
-      </div>
+      </section>
 
+      <section class="page" id="page-recreations">
+        <h1>Recreations</h1>
+      </section>
+
+      <section class="page" id="page-mission">
+        <h1>Mission</h1>
+      </section>
+
+      <section class="page" id="page-authenticate">
+        <h1>Authenticate</h1>
+      </section>
+
+      <script>
+        const pages = document.querySelectorAll(".page");
+        function showPage() {
+          const pressed = "page-" + location.hash.slice(1);
+          const target = document.getElementById(pressed) || pages[0];
+          pages.forEach(page => page.style.display = page === target ? "" : "none");
+          console.log(pages);
+          document.querySelector(".main").scrollTop = 0;
+        }
+        window.addEventListener("hashchange", showPage);
+        showPage();
+      </script>
     </main>
 
     <aside class="right-bar">
@@ -46,7 +70,6 @@
         <p></p>
         <p id="swatch-day-of-week">Day of ???</p>
         <p id="swatch-beat">@000.00</p>
-        </p>
         <script>
           var swatchDayOfWeek = document.getElementById("swatch-day-of-week");
           var swatchBeat = document.getElementById("swatch-beat");
@@ -55,6 +78,7 @@
             // swatchBeat.innerHTML = '@' + getSwatchTime();
             swatchBeat.innerHTML = `<a href="https://wiki.melonland.net/swatch_time" target="_blank">@${getSwatchTime()}</a>`;
           }
+          updateSwatchClock();
           setInterval(updateSwatchClock, 864);
         </script>
       </div>
@@ -70,7 +94,7 @@
         <a class="url-stamp" href="https://ja.wikipedia.org/wiki/VOCALOID" target="_blank"><img
             src="stamp/triplebaka.gif" alt="" aria-hidden="true"></a>
       </div>
-      <p class="right-bar-block">MEMBERS: 23+2</p>
+      <p class="right-bar-block">MEMBERS: 21+3</p>
       <p class="right-bar-section-label">Captain</p>
       <div class="right-bar-member">
         <img src="square/32_jay.gif" alt="" aria-hidden="true">
@@ -103,7 +127,7 @@
         <img src="square/32_jacob.gif" alt="" aria-hidden="true">
         <p>Akira S.</p>
       </div>
-      <p class="right-bar-section-label">Comabatants</p>
+      <p class="right-bar-section-label">Combatants</p>
       <div class="right-bar-member">
         <img src="square/32_marcel.gif" alt="" aria-hidden="true">
         <p>Dennis</p>
