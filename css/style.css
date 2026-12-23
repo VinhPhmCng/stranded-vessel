@@ -21,6 +21,8 @@
   --right-bar-link-color: yellow;
   --right-bar-link-hover-color: white;
   --right-bar-shadow-color: none;
+  --right-bar-block-border-color: yellow;
+  --right-bar-block-background-color: none;
 }
 
 *,
@@ -48,7 +50,7 @@ body {
 .layout {
   padding: 0;
   margin: 0;
-  gap: 0;
+  gap: 10px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--right-bar-width);
   grid-template-rows: minmax(0, 1fr);
@@ -149,6 +151,44 @@ body {
 
 .long {
   height: 1000px;
+}
+
+.right-bar-section-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--right-bar-alt-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.right-bar-section-label:before,
+.right-bar-section-label:after {
+  content: '';
+  flex: 1px;
+  height: 0.5px;
+  background: currentColor;
+}
+
+.right-bar-block {
+  font-size: 12px;
+  text-align: center;
+  padding: 6px 8px;
+  border: 3px double var(--right-bar-block-border-color);
+  background: var(--right-bar-block-background-colour);
+  line-height: 1.5;
+}
+
+.right-bar-member {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.right-bar-member img {
+  width: 32px;
+  height: 32px;
+  margin-right: 5px;
 }
 
 .column-center {
