@@ -1,2 +1,5 @@
 *.aseprite
 *_private.md
+
+ama/*.png
+ama/mask-icon.svg

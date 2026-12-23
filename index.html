@@ -7,7 +7,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- TODO: Favicons -->
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <script src="swatchTime.js"></script>
 
@@ -30,7 +33,9 @@
       </div>
 
       <section class="page" id="page-comms">
-        <h1>Comms</h1>
+        <div class="block">
+          <h1>Comms</h1>
+        </div>
         <p id="swatch-day"></p>
         <script>
           var swatchDay = document.getElementById("swatch-day");
@@ -39,7 +44,9 @@
       </section>
 
       <section class="page" id="page-recreations">
-        <h1>Recreations</h1>
+        <div class="block">
+          <h1>Recreations</h1>
+        </div>
       </section>
 
       <section class="page" id="page-mission">
@@ -56,7 +63,6 @@
           const pressed = "page-" + location.hash.slice(1);
           const target = document.getElementById(pressed) || pages[0];
           pages.forEach(page => page.style.display = page === target ? "" : "none");
-          console.log(pages);
           document.querySelector(".main").scrollTop = 0;
         }
         window.addEventListener("hashchange", showPage);
@@ -82,7 +88,7 @@
           setInterval(updateSwatchClock, 864);
         </script>
       </div>
-      <h2 class="stranded-vessel">Stranded<br />Vessel</h2>
+      <h1 class="stranded-vessel">Stranded<br />Vessel</h1>
       <div class="grid-stamps">
         <!-- TODO: If we have a music section, link this to that instead -->
         <a class="url-stamp" href="https://en.wikipedia.org/wiki/PewDiePie" target="_blank"><img src="stamp/brofist.gif"
